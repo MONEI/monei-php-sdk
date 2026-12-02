@@ -1,5 +1,17 @@
 # Changelog
 
+# [2.19.0](https://github.com/MONEI/monei-php-sdk/compare/2.18.3...2.19.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* generate the UCP tokenize response model ([7c42774](https://github.com/MONEI/monei-php-sdk/commit/7c42774ae9afd469e45e2a0eb96f5ce823739012))
+
+
+### Features
+
+* add the Webhooks API ([527af5a](https://github.com/MONEI/monei-php-sdk/commit/527af5a5b41b9cda005b214b07ba60cfc5acb71d))
+
 ## [2.18.3](https://github.com/MONEI/monei-php-sdk/compare/2.18.2...2.18.3) (2026-11-27)
 
 

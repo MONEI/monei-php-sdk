@@ -1,6 +1,6 @@
 {
   "name": "monei-php-sdk",
-  "version": "2.18.3",
+  "version": "2.19.0",
   "description": "MONEI PHP SDK",
   "author": "monei",
   "type": "module",
