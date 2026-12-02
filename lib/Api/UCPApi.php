@@ -117,7 +117,7 @@ class UCPApi
      *
      * @throws \Monei\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Monei\Model\InlineObject3|\Monei\Model\BadRequestError
+     * @return \Monei\Model\TokenizeUcpResponse|\Monei\Model\BadRequestError
      */
     public function tokenize($tokenize_ucp_request, string $contentType = self::contentTypes['tokenize'][0])
     {
@@ -134,7 +134,7 @@ class UCPApi
      *
      * @throws \Monei\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Monei\Model\InlineObject3|\Monei\Model\BadRequestError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Monei\Model\TokenizeUcpResponse|\Monei\Model\BadRequestError, HTTP status code, HTTP response headers (array of strings)
      */
     public function tokenizeWithHttpInfo($tokenize_ucp_request, string $contentType = self::contentTypes['tokenize'][0])
     {
@@ -151,18 +151,18 @@ class UCPApi
             $statusCode = $response->getStatusCode();
             switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType('\Monei\Model\InlineObject3', $request, $response);
+                    return $this->handleResponseWithDataType('\Monei\Model\TokenizeUcpResponse', $request, $response);
                 case 400:
                     return $this->handleResponseWithDataType('\Monei\Model\BadRequestError', $request, $response);
             }
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()), $statusCode, $response->getHeaders(), (string) $response->getBody());
             }
-            return $this->handleResponseWithDataType('\Monei\Model\InlineObject3', $request, $response);
+            return $this->handleResponseWithDataType('\Monei\Model\TokenizeUcpResponse', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
-                    $data = ObjectSerializer::deserialize($e->getResponseBody(), '\Monei\Model\InlineObject3', $e->getResponseHeaders());
+                    $data = ObjectSerializer::deserialize($e->getResponseBody(), '\Monei\Model\TokenizeUcpResponse', $e->getResponseHeaders());
                     $e->setResponseObject($data);
                     throw $e;
                 case 400:
@@ -203,7 +203,7 @@ class UCPApi
      */
     public function tokenizeAsyncWithHttpInfo($tokenize_ucp_request, string $contentType = self::contentTypes['tokenize'][0])
     {
-        $returnType = '\Monei\Model\InlineObject3';
+        $returnType = '\Monei\Model\TokenizeUcpResponse';
         $request = $this->tokenizeRequest($tokenize_ucp_request, $contentType);
         return $this->client->sendAsync($request, $this->createHttpClientOption())->then(function ($response) use ($returnType) {
             if ($returnType === '\SplFileObject') {

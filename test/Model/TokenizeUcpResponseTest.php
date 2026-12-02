@@ -1,7 +1,7 @@
 <?php
 
 /**
- * InlineObject3Test
+ * TokenizeUcpResponseTest
  *
  * PHP version 8.1
  *
@@ -32,15 +32,15 @@ namespace Monei\Test\Model;
 use PHPUnit\Framework\TestCase;
 
 /**
- * InlineObject3Test Class Doc Comment
+ * TokenizeUcpResponseTest Class Doc Comment
  *
  * @category    Class
- * @description InlineObject3
+ * @description TokenizeUcpResponse
  * @package     Monei
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
  */
-class InlineObject3Test extends TestCase
+class TokenizeUcpResponseTest extends TestCase
 {
     /**
      * Setup before running any test case
@@ -71,9 +71,9 @@ class InlineObject3Test extends TestCase
     }
 
     /**
-     * Test "InlineObject3"
+     * Test "TokenizeUcpResponse"
      */
-    public function testInlineObject3()
+    public function testTokenizeUcpResponse()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

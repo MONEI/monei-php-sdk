@@ -58,7 +58,6 @@ lib/Model/DeletedWebhook.php
 lib/Model/InlineObject.php
 lib/Model/InlineObject1.php
 lib/Model/InlineObject2.php
-lib/Model/InlineObject3.php
 lib/Model/InternalServerError.php
 lib/Model/ModelInterface.php
 lib/Model/NotFoundError.php
@@ -147,6 +146,7 @@ lib/Model/TokenizeUcpRequestCredential.php
 lib/Model/TokenizeUcpRequestIdentity.php
 lib/Model/TokenizeUcpRequestSignals.php
 lib/Model/TokenizeUcpRequestUsageLimits.php
+lib/Model/TokenizeUcpResponse.php
 lib/Model/UnauthorizedError.php
 lib/Model/UnprocessableEntityError.php
 lib/Model/UpdateApplePayCertificateRequest.php
@@ -167,13 +167,13 @@ test/Api/WebhooksApiTest.php
 test/Model/CreateWebhookRequestTest.php
 test/Model/CreatedWebhookTest.php
 test/Model/DeletedWebhookTest.php
-test/Model/InlineObject3Test.php
 test/Model/TokenizeUcpRequestBindingTest.php
 test/Model/TokenizeUcpRequestCredentialTest.php
 test/Model/TokenizeUcpRequestIdentityTest.php
 test/Model/TokenizeUcpRequestSignalsTest.php
 test/Model/TokenizeUcpRequestTest.php
 test/Model/TokenizeUcpRequestUsageLimitsTest.php
+test/Model/TokenizeUcpResponseTest.php
 test/Model/UpdateWebhookRequestTest.php
 test/Model/WebhookListTest.php
 test/Model/WebhookTest.php

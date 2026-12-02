@@ -1,7 +1,7 @@
 <?php
 
 /**
- * InlineObject3
+ * TokenizeUcpResponse
  *
  * PHP version 8.1
  *
@@ -31,7 +31,7 @@ use ArrayAccess;
 use Monei\ObjectSerializer;
 
 /**
- * InlineObject3 Class Doc Comment
+ * TokenizeUcpResponse Class Doc Comment
  *
  * @category Class
  * @package  Monei
@@ -39,7 +39,7 @@ use Monei\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class InlineObject3 implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSerializable
+class TokenizeUcpResponse implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
     /**
@@ -47,7 +47,7 @@ class InlineObject3 implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSe
      *
      * @var string
      */
-    protected static $openAPIModelName = 'inline_object_3';
+    protected static $openAPIModelName = 'TokenizeUcpResponse';
     /**
      * Array of property to type mappings. Used for (de)serialization
      *
@@ -279,7 +279,7 @@ class InlineObject3 implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable token cannot be null');
         }
         if (!preg_match("/^[0-9a-f]{40}\$/", ObjectSerializer::toString($token))) {
-            throw new \InvalidArgumentException("invalid value for \$token when calling InlineObject3., must conform to the pattern /^[0-9a-f]{40}\$/.");
+            throw new \InvalidArgumentException("invalid value for \$token when calling TokenizeUcpResponse., must conform to the pattern /^[0-9a-f]{40}\$/.");
         }
         $this->container['token'] = $token;
         return $this;
