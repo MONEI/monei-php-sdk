@@ -317,7 +317,7 @@ class ConfirmPaymentRequest implements \Monei\Model\ModelInterface, ArrayAccess,
     /**
      * Sets generate_payment_token
      *
-     * @param bool|null $generate_payment_token If set to true a permanent token that represents a payment method used in the payment will be generated.
+     * @param bool|null $generate_payment_token If set to true a permanent token that represents a payment method used in the payment will be generated. Omit this field for UCP agent tokens. Setting it to `true` causes error `E232`.
      *
      * @return self
      */

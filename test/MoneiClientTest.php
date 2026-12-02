@@ -11,6 +11,7 @@ use Monei\Api\PricesApi;
 use Monei\Api\ProductsApi;
 use Monei\Api\SubscriptionsApi;
 use Monei\Api\TaxRatesApi;
+use Monei\Api\WebhooksApi;
 use Monei\Internal\GuzzleHttp\Handler\MockHandler;
 use Monei\Internal\GuzzleHttp\Psr7\Response;
 use Monei\Internal\GuzzleHttp\Client;
@@ -335,6 +336,7 @@ class MoneiClientTest extends TestCase
         $this->assertInstanceOf(PricesApi::class, $this->moneiClient->prices);
         $this->assertInstanceOf(TaxRatesApi::class, $this->moneiClient->taxRates);
         $this->assertInstanceOf(CheckoutSessionsApi::class, $this->moneiClient->checkoutSessions);
+        $this->assertInstanceOf(WebhooksApi::class, $this->moneiClient->webhooks);
         $this->assertInstanceOf(ApplePayDomainApi::class, $this->moneiClient->applePayDomain);
     }
 
