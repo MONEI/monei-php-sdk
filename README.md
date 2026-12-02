@@ -38,6 +38,7 @@ For collecting customer and payment information in the browser, use [monei.js](h
       - [Features](#features)
       - [Integration Flow](#integration-flow)
   - [Webhooks](#webhooks)
+    - [Managing Webhook Endpoints](#managing-webhook-endpoints)
     - [Signature Verification](#signature-verification)
     - [Signing Secrets](#signing-secrets)
     - [Handling Payment Callbacks](#handling-payment-callbacks)
@@ -519,6 +520,51 @@ For more information about the hosted payment page, visit the [MONEI Hosted Paym
 ## Webhooks
 
 Webhooks can be configured in the [MONEI Dashboard → Settings → Webhooks](https://dashboard.monei.com/settings/webhooks).
+
+### Managing Webhook Endpoints
+
+Use `$monei->webhooks` to create, list, update and delete endpoints. New endpoints are enabled by default. When you create or update an enabled endpoint, it must answer the `webhook.test` request with a 2xx status.
+
+The signing secret is returned only when you create the endpoint. Store it securely and pass it to `verifySignature()` when handling deliveries.
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+use Monei\ApiException;
+use Monei\Model\CreateWebhookRequest;
+use Monei\Model\UpdateWebhookRequest;
+
+$monei = new Monei\MoneiClient('YOUR_API_KEY');
+$url = 'https://shop.example.com/webhooks/monei';
+$eventTypes = ['CHARGE_SUCCEEDED', 'CHARGE_REFUNDED'];
+
+try {
+    $webhook = $monei->webhooks->create(new CreateWebhookRequest([
+        'url' => $url,
+        'event_types' => $eventTypes
+    ]));
+    $webhookId = $webhook->getId();
+    $signingSecret = $webhook->getSigningSecret();
+
+    foreach ($monei->webhooks->callList()->getItems() as $item) {
+        echo $item->getId(), ' ', $item->getUrl(), PHP_EOL;
+    }
+
+    // To pause deliveries, update the endpoint with all three fields.
+    $monei->webhooks->update($webhookId, new UpdateWebhookRequest([
+        'url' => $url,
+        'event_types' => $eventTypes,
+        'enabled' => false
+    ]));
+
+    // Delete the endpoint when you no longer need it.
+    // $monei->webhooks->delete($webhookId);
+} catch (ApiException $e) {
+    echo 'Error managing the webhook: ', $e->getMessage(), PHP_EOL;
+}
+?>
+```
 
 ### Signature Verification
 

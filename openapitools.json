@@ -9,6 +9,7 @@
         "inputSpec": "https://js.monei.com/api/v1/openapi.json",
         "output": "./",
         "removeOperationIdPrefix": true,
+        "inlineSchemaNameMappings": "inline_object_3=TokenizeUcpResponse",
         "additionalProperties": {
           "invokerPackage": "Monei"
         }
@@ -18,6 +19,7 @@
         "inputSpec": "./openapi.json",
         "output": "./",
         "removeOperationIdPrefix": true,
+        "inlineSchemaNameMappings": "inline_object_3=TokenizeUcpResponse",
         "additionalProperties": {
           "invokerPackage": "Monei"
         }

@@ -25,6 +25,7 @@ use Monei\Api\PricesApi;
 use Monei\Api\ProductsApi;
 use Monei\Api\SubscriptionsApi;
 use Monei\Api\TaxRatesApi;
+use Monei\Api\WebhooksApi;
 use Monei\Internal\GuzzleHttp\Client;
 use Monei\Internal\GuzzleHttp\HandlerStack;
 use Monei\Internal\GuzzleHttp\Middleware;
@@ -64,6 +65,8 @@ class MoneiClient
     public $taxRates;
     /** @var CheckoutSessionsApi */
     public $checkoutSessions;
+    /** @var WebhooksApi */
+    public $webhooks;
     /** @var ApplePayDomainApi */
     public $applePayDomain;
     /** @var BizumApi */
@@ -110,6 +113,7 @@ class MoneiClient
         $this->prices = new PricesApi($this->httpClient, $this->config);
         $this->taxRates = new TaxRatesApi($this->httpClient, $this->config);
         $this->checkoutSessions = new CheckoutSessionsApi($this->httpClient, $this->config);
+        $this->webhooks = new WebhooksApi($this->httpClient, $this->config);
         $this->applePayDomain = new ApplePayDomainApi($this->httpClient, $this->config);
         $this->applePayCertificate = new ApplePayCertificateApi($this->httpClient, $this->config);
         $this->bizum = new BizumApi($this->httpClient, $this->config);

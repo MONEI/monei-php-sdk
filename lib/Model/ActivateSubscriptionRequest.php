@@ -291,7 +291,7 @@ class ActivateSubscriptionRequest implements \Monei\Model\ModelInterface, ArrayA
     /**
      * Sets session_id
      *
-     * @param string|null $session_id A unique identifier within your system that adds security to the payment process. You need to pass the same session ID as the one used on the frontend to initialize MONEI Component (if you needed to). This is required if a payment token (not permanent) was already generated in the frontend.
+     * @param string|null $session_id A unique identifier within your system that adds security to the payment process. You need to pass the same session ID as the one used on the frontend to initialize MONEI Component (if you needed to). This is required if a payment token (not permanent) was already generated in the frontend.  Values starting with `ucp_` (case-insensitive) are reserved for UCP agent payments. `POST /v1/tokens` rejects these values with HTTP 400. A payment with a reserved session ID requires a UCP agent token bound to that session.
      *
      * @return self
      */

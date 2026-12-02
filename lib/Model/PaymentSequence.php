@@ -34,7 +34,7 @@ use Monei\ObjectSerializer;
  * PaymentSequence Class Doc Comment
  *
  * @category Class
- * @description This field needs to be sent in order to mark the beginning of a sequence of payments (recurring/subscriptions, installments, and so). Specific configurations can be set in the inside properties (&#x60;recurring&#x60;).
+ * @description This field needs to be sent in order to mark the beginning of a sequence of payments (recurring/subscriptions, installments, and so). Specific configurations can be set in the inside properties (&#x60;recurring&#x60;). Omit this field for UCP agent tokens. Including it causes error &#x60;E232&#x60;.
  * @package  Monei
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
