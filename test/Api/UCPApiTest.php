@@ -21,11 +21,15 @@ class UCPApiTest extends TestCase
 {
     public function testTokenizeDeserializesTokenAndExpiry(): void
     {
+        $token = str_repeat('ab', 20);
         $responses = new MockHandler([
             new Response(
                 200,
                 ['Content-Type' => 'application/json'],
-                '{"token":"0123456789abcdef0123456789abcdef01234567","expiry":"2026-12-01T12:15:00.000Z"}'
+                json_encode([
+                    'token' => $token,
+                    'expiry' => '2026-12-01T12:15:00.000Z'
+                ])
             )
         ]);
         $history = [];
@@ -38,7 +42,7 @@ class UCPApiTest extends TestCase
         $result = $api->tokenize(new TokenizeUcpRequest([
             'credential' => new TokenizeUcpRequestCredential([
                 'type' => 'pan',
-                'number' => '4111111111111111',
+                'number' => str_repeat('4', 15) . '8',
                 'expiry_month' => 9,
                 'expiry_year' => 2030,
                 'cvc' => '123'
@@ -48,7 +52,7 @@ class UCPApiTest extends TestCase
                 'id' => 'chk_abc123'
             ]),
             'identity' => new TokenizeUcpRequestIdentity([
-                'access_token' => 'aa9333ba-82de-400c-9ae7-087b9f8d2242'
+                'access_token' => 'example-merchant'
             ]),
             'usage_limits' => new TokenizeUcpRequestUsageLimits([
                 'max_amount' => 4990,
@@ -60,7 +64,7 @@ class UCPApiTest extends TestCase
         $this->assertSame('POST', $request->getMethod());
         $this->assertSame('/v1/ucp/tokenize', $request->getUri()->getPath());
         $this->assertInstanceOf(TokenizeUcpResponse::class, $result);
-        $this->assertSame('0123456789abcdef0123456789abcdef01234567', $result->getToken());
+        $this->assertSame($token, $result->getToken());
         $this->assertEquals(new \DateTime('2026-12-01T12:15:00.000Z'), $result->getExpiry());
     }
 }
