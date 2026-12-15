@@ -104,6 +104,7 @@ lib/Model/PaymentPaymentMethodPaypal.php
 lib/Model/PaymentPaymentMethodSepa.php
 lib/Model/PaymentPaymentMethodTrustly.php
 lib/Model/PaymentRefundReason.php
+lib/Model/PaymentRetryAdvice.php
 lib/Model/PaymentSequence.php
 lib/Model/PaymentSequenceRecurring.php
 lib/Model/PaymentSessionDetails.php
@@ -162,18 +163,4 @@ lib/Model/VerifyPayeeRequest.php
 lib/Model/Webhook.php
 lib/Model/WebhookList.php
 lib/ObjectSerializer.php
-test/Api/UCPApiTest.php
-test/Api/WebhooksApiTest.php
-test/Model/CreateWebhookRequestTest.php
-test/Model/CreatedWebhookTest.php
-test/Model/DeletedWebhookTest.php
-test/Model/TokenizeUcpRequestBindingTest.php
-test/Model/TokenizeUcpRequestCredentialTest.php
-test/Model/TokenizeUcpRequestIdentityTest.php
-test/Model/TokenizeUcpRequestSignalsTest.php
-test/Model/TokenizeUcpRequestTest.php
-test/Model/TokenizeUcpRequestUsageLimitsTest.php
-test/Model/TokenizeUcpResponseTest.php
-test/Model/UpdateWebhookRequestTest.php
-test/Model/WebhookListTest.php
-test/Model/WebhookTest.php
+test/Model/PaymentRetryAdviceTest.php
