@@ -1,5 +1,12 @@
 # Changelog
 
+# [2.21.0](https://github.com/MONEI/monei-php-sdk/compare/2.20.0...2.21.0) (2026-12-15)
+
+
+### Features
+
+* add the CURRENCY_SELECT next action type ([#44](https://github.com/MONEI/monei-php-sdk/issues/44)) ([6614be5](https://github.com/MONEI/monei-php-sdk/commit/6614be53c9b6d618c7e6a47ba96f7d1b34e89a5a))
+
 # [2.20.0](https://github.com/MONEI/monei-php-sdk/compare/2.19.0...2.20.0) (2026-12-15)
 
 
