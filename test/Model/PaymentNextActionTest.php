@@ -92,4 +92,26 @@ class PaymentNextActionTest extends TestCase
         $this->assertNull($payment->getNextAction()->getMustRedirect());
     }
 
+    /**
+     * A payment with a dynamic currency conversion offer comes back with CURRENCY_SELECT.
+     * The enum check in setType() throws on a type it does not list.
+     */
+    public function testDeserializesCurrencySelectPayment()
+    {
+        $data = json_decode(json_encode([
+            'id' => 'af6029f80f5fc73a8ad2753eea0b1be0',
+            'status' => 'PENDING',
+            'nextAction' => [
+                'type' => 'CURRENCY_SELECT',
+                'mustRedirect' => true,
+                'redirectUrl' => 'https://secure.monei.com/payments/af6029f80f5fc73a8ad2753eea0b1be0/currency',
+            ],
+        ]));
+
+        $payment = \Monei\ObjectSerializer::deserialize($data, '\Monei\Model\Payment');
+
+        $this->assertSame('CURRENCY_SELECT', $payment->getNextAction()->getType());
+        $this->assertTrue($payment->getNextAction()->getMustRedirect());
+    }
+
 }
