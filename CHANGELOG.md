@@ -1,5 +1,12 @@
 # Changelog
 
+# [2.20.0](https://github.com/MONEI/monei-php-sdk/compare/2.19.0...2.20.0) (2026-12-15)
+
+
+### Features
+
+* add retryAdvice and retryAfter to Payment ([#43](https://github.com/MONEI/monei-php-sdk/issues/43)) ([44bfa5e](https://github.com/MONEI/monei-php-sdk/commit/44bfa5edbfd459725abbe29107a4e0e88aa41aeb))
+
 # [2.19.0](https://github.com/MONEI/monei-php-sdk/compare/2.18.3...2.19.0) (2026-12-02)
 
 
