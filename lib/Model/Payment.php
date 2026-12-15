@@ -53,7 +53,7 @@ class Payment implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSerializ
      *
      * @var string[]
      */
-    protected static $openAPITypes = ['id' => 'string', 'amount' => 'int', 'currency' => 'string', 'order_id' => 'string', 'description' => 'string', 'account_id' => 'string', 'authorization_code' => 'string', 'livemode' => 'bool', 'status' => '\Monei\Model\PaymentStatus', 'status_code' => 'string', 'status_message' => 'string', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'shop' => '\Monei\Model\PaymentShop', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'refunded_amount' => 'int', 'last_refund_amount' => 'int', 'last_refund_reason' => '\Monei\Model\PaymentLastRefundReason', 'cancellation_reason' => '\Monei\Model\PaymentCancellationReason', 'session_details' => '\Monei\Model\PaymentSessionDetails', 'trace_details' => '\Monei\Model\PaymentTraceDetails', 'payment_token' => 'string', 'payment_method' => '\Monei\Model\PaymentPaymentMethod', 'sequence' => '\Monei\Model\PaymentSequence', 'sequence_id' => 'string', 'store_id' => 'string', 'point_of_sale_id' => 'string', 'checkout_session_id' => 'string', 'metadata' => 'object', 'next_action' => '\Monei\Model\PaymentNextAction', 'created_at' => 'int', 'updated_at' => 'int'];
+    protected static $openAPITypes = ['id' => 'string', 'amount' => 'int', 'currency' => 'string', 'order_id' => 'string', 'description' => 'string', 'account_id' => 'string', 'authorization_code' => 'string', 'livemode' => 'bool', 'status' => '\Monei\Model\PaymentStatus', 'status_code' => 'string', 'status_message' => 'string', 'retry_advice' => '\Monei\Model\PaymentRetryAdvice', 'retry_after' => 'int', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'shop' => '\Monei\Model\PaymentShop', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'refunded_amount' => 'int', 'last_refund_amount' => 'int', 'last_refund_reason' => '\Monei\Model\PaymentLastRefundReason', 'cancellation_reason' => '\Monei\Model\PaymentCancellationReason', 'session_details' => '\Monei\Model\PaymentSessionDetails', 'trace_details' => '\Monei\Model\PaymentTraceDetails', 'payment_token' => 'string', 'payment_method' => '\Monei\Model\PaymentPaymentMethod', 'sequence' => '\Monei\Model\PaymentSequence', 'sequence_id' => 'string', 'store_id' => 'string', 'point_of_sale_id' => 'string', 'checkout_session_id' => 'string', 'metadata' => 'object', 'next_action' => '\Monei\Model\PaymentNextAction', 'created_at' => 'int', 'updated_at' => 'int'];
     /**
      * Array of property to format mappings. Used for (de)serialization
      *
@@ -61,13 +61,13 @@ class Payment implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSerializ
      * @phpstan-var array<string, string|null>
      * @psalm-var array<string, string|null>
      */
-    protected static $openAPIFormats = ['id' => null, 'amount' => 'int32', 'currency' => null, 'order_id' => null, 'description' => null, 'account_id' => null, 'authorization_code' => null, 'livemode' => null, 'status' => null, 'status_code' => null, 'status_message' => null, 'customer_id' => 'uuid', 'customer' => null, 'shop' => null, 'billing_details' => null, 'shipping_details' => null, 'refunded_amount' => 'int32', 'last_refund_amount' => 'int32', 'last_refund_reason' => null, 'cancellation_reason' => null, 'session_details' => null, 'trace_details' => null, 'payment_token' => null, 'payment_method' => null, 'sequence' => null, 'sequence_id' => null, 'store_id' => null, 'point_of_sale_id' => null, 'checkout_session_id' => 'uuid', 'metadata' => null, 'next_action' => null, 'created_at' => 'int64', 'updated_at' => 'int64'];
+    protected static $openAPIFormats = ['id' => null, 'amount' => 'int32', 'currency' => null, 'order_id' => null, 'description' => null, 'account_id' => null, 'authorization_code' => null, 'livemode' => null, 'status' => null, 'status_code' => null, 'status_message' => null, 'retry_advice' => null, 'retry_after' => 'int64', 'customer_id' => 'uuid', 'customer' => null, 'shop' => null, 'billing_details' => null, 'shipping_details' => null, 'refunded_amount' => 'int32', 'last_refund_amount' => 'int32', 'last_refund_reason' => null, 'cancellation_reason' => null, 'session_details' => null, 'trace_details' => null, 'payment_token' => null, 'payment_method' => null, 'sequence' => null, 'sequence_id' => null, 'store_id' => null, 'point_of_sale_id' => null, 'checkout_session_id' => 'uuid', 'metadata' => null, 'next_action' => null, 'created_at' => 'int64', 'updated_at' => 'int64'];
     /**
      * Array of nullable properties. Used for (de)serialization
      *
      * @var boolean[]
      */
-    protected static array $openAPINullables = ['id' => \false, 'amount' => \false, 'currency' => \false, 'order_id' => \false, 'description' => \false, 'account_id' => \false, 'authorization_code' => \false, 'livemode' => \false, 'status' => \false, 'status_code' => \false, 'status_message' => \false, 'customer_id' => \false, 'customer' => \false, 'shop' => \false, 'billing_details' => \false, 'shipping_details' => \false, 'refunded_amount' => \false, 'last_refund_amount' => \false, 'last_refund_reason' => \false, 'cancellation_reason' => \false, 'session_details' => \false, 'trace_details' => \false, 'payment_token' => \false, 'payment_method' => \false, 'sequence' => \false, 'sequence_id' => \false, 'store_id' => \false, 'point_of_sale_id' => \false, 'checkout_session_id' => \false, 'metadata' => \false, 'next_action' => \false, 'created_at' => \false, 'updated_at' => \false];
+    protected static array $openAPINullables = ['id' => \false, 'amount' => \false, 'currency' => \false, 'order_id' => \false, 'description' => \false, 'account_id' => \false, 'authorization_code' => \false, 'livemode' => \false, 'status' => \false, 'status_code' => \false, 'status_message' => \false, 'retry_advice' => \false, 'retry_after' => \false, 'customer_id' => \false, 'customer' => \false, 'shop' => \false, 'billing_details' => \false, 'shipping_details' => \false, 'refunded_amount' => \false, 'last_refund_amount' => \false, 'last_refund_reason' => \false, 'cancellation_reason' => \false, 'session_details' => \false, 'trace_details' => \false, 'payment_token' => \false, 'payment_method' => \false, 'sequence' => \false, 'sequence_id' => \false, 'store_id' => \false, 'point_of_sale_id' => \false, 'checkout_session_id' => \false, 'metadata' => \false, 'next_action' => \false, 'created_at' => \false, 'updated_at' => \false];
     /**
      * If a nullable field gets set to null, insert it here
      *
@@ -145,19 +145,19 @@ class Payment implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSerializ
      *
      * @var string[]
      */
-    protected static $attributeMap = ['id' => 'id', 'amount' => 'amount', 'currency' => 'currency', 'order_id' => 'orderId', 'description' => 'description', 'account_id' => 'accountId', 'authorization_code' => 'authorizationCode', 'livemode' => 'livemode', 'status' => 'status', 'status_code' => 'statusCode', 'status_message' => 'statusMessage', 'customer_id' => 'customerId', 'customer' => 'customer', 'shop' => 'shop', 'billing_details' => 'billingDetails', 'shipping_details' => 'shippingDetails', 'refunded_amount' => 'refundedAmount', 'last_refund_amount' => 'lastRefundAmount', 'last_refund_reason' => 'lastRefundReason', 'cancellation_reason' => 'cancellationReason', 'session_details' => 'sessionDetails', 'trace_details' => 'traceDetails', 'payment_token' => 'paymentToken', 'payment_method' => 'paymentMethod', 'sequence' => 'sequence', 'sequence_id' => 'sequenceId', 'store_id' => 'storeId', 'point_of_sale_id' => 'pointOfSaleId', 'checkout_session_id' => 'checkoutSessionId', 'metadata' => 'metadata', 'next_action' => 'nextAction', 'created_at' => 'createdAt', 'updated_at' => 'updatedAt'];
+    protected static $attributeMap = ['id' => 'id', 'amount' => 'amount', 'currency' => 'currency', 'order_id' => 'orderId', 'description' => 'description', 'account_id' => 'accountId', 'authorization_code' => 'authorizationCode', 'livemode' => 'livemode', 'status' => 'status', 'status_code' => 'statusCode', 'status_message' => 'statusMessage', 'retry_advice' => 'retryAdvice', 'retry_after' => 'retryAfter', 'customer_id' => 'customerId', 'customer' => 'customer', 'shop' => 'shop', 'billing_details' => 'billingDetails', 'shipping_details' => 'shippingDetails', 'refunded_amount' => 'refundedAmount', 'last_refund_amount' => 'lastRefundAmount', 'last_refund_reason' => 'lastRefundReason', 'cancellation_reason' => 'cancellationReason', 'session_details' => 'sessionDetails', 'trace_details' => 'traceDetails', 'payment_token' => 'paymentToken', 'payment_method' => 'paymentMethod', 'sequence' => 'sequence', 'sequence_id' => 'sequenceId', 'store_id' => 'storeId', 'point_of_sale_id' => 'pointOfSaleId', 'checkout_session_id' => 'checkoutSessionId', 'metadata' => 'metadata', 'next_action' => 'nextAction', 'created_at' => 'createdAt', 'updated_at' => 'updatedAt'];
     /**
      * Array of attributes to setter functions (for deserialization of responses)
      *
      * @var string[]
      */
-    protected static $setters = ['id' => 'setId', 'amount' => 'setAmount', 'currency' => 'setCurrency', 'order_id' => 'setOrderId', 'description' => 'setDescription', 'account_id' => 'setAccountId', 'authorization_code' => 'setAuthorizationCode', 'livemode' => 'setLivemode', 'status' => 'setStatus', 'status_code' => 'setStatusCode', 'status_message' => 'setStatusMessage', 'customer_id' => 'setCustomerId', 'customer' => 'setCustomer', 'shop' => 'setShop', 'billing_details' => 'setBillingDetails', 'shipping_details' => 'setShippingDetails', 'refunded_amount' => 'setRefundedAmount', 'last_refund_amount' => 'setLastRefundAmount', 'last_refund_reason' => 'setLastRefundReason', 'cancellation_reason' => 'setCancellationReason', 'session_details' => 'setSessionDetails', 'trace_details' => 'setTraceDetails', 'payment_token' => 'setPaymentToken', 'payment_method' => 'setPaymentMethod', 'sequence' => 'setSequence', 'sequence_id' => 'setSequenceId', 'store_id' => 'setStoreId', 'point_of_sale_id' => 'setPointOfSaleId', 'checkout_session_id' => 'setCheckoutSessionId', 'metadata' => 'setMetadata', 'next_action' => 'setNextAction', 'created_at' => 'setCreatedAt', 'updated_at' => 'setUpdatedAt'];
+    protected static $setters = ['id' => 'setId', 'amount' => 'setAmount', 'currency' => 'setCurrency', 'order_id' => 'setOrderId', 'description' => 'setDescription', 'account_id' => 'setAccountId', 'authorization_code' => 'setAuthorizationCode', 'livemode' => 'setLivemode', 'status' => 'setStatus', 'status_code' => 'setStatusCode', 'status_message' => 'setStatusMessage', 'retry_advice' => 'setRetryAdvice', 'retry_after' => 'setRetryAfter', 'customer_id' => 'setCustomerId', 'customer' => 'setCustomer', 'shop' => 'setShop', 'billing_details' => 'setBillingDetails', 'shipping_details' => 'setShippingDetails', 'refunded_amount' => 'setRefundedAmount', 'last_refund_amount' => 'setLastRefundAmount', 'last_refund_reason' => 'setLastRefundReason', 'cancellation_reason' => 'setCancellationReason', 'session_details' => 'setSessionDetails', 'trace_details' => 'setTraceDetails', 'payment_token' => 'setPaymentToken', 'payment_method' => 'setPaymentMethod', 'sequence' => 'setSequence', 'sequence_id' => 'setSequenceId', 'store_id' => 'setStoreId', 'point_of_sale_id' => 'setPointOfSaleId', 'checkout_session_id' => 'setCheckoutSessionId', 'metadata' => 'setMetadata', 'next_action' => 'setNextAction', 'created_at' => 'setCreatedAt', 'updated_at' => 'setUpdatedAt'];
     /**
      * Array of attributes to getter functions (for serialization of requests)
      *
      * @var string[]
      */
-    protected static $getters = ['id' => 'getId', 'amount' => 'getAmount', 'currency' => 'getCurrency', 'order_id' => 'getOrderId', 'description' => 'getDescription', 'account_id' => 'getAccountId', 'authorization_code' => 'getAuthorizationCode', 'livemode' => 'getLivemode', 'status' => 'getStatus', 'status_code' => 'getStatusCode', 'status_message' => 'getStatusMessage', 'customer_id' => 'getCustomerId', 'customer' => 'getCustomer', 'shop' => 'getShop', 'billing_details' => 'getBillingDetails', 'shipping_details' => 'getShippingDetails', 'refunded_amount' => 'getRefundedAmount', 'last_refund_amount' => 'getLastRefundAmount', 'last_refund_reason' => 'getLastRefundReason', 'cancellation_reason' => 'getCancellationReason', 'session_details' => 'getSessionDetails', 'trace_details' => 'getTraceDetails', 'payment_token' => 'getPaymentToken', 'payment_method' => 'getPaymentMethod', 'sequence' => 'getSequence', 'sequence_id' => 'getSequenceId', 'store_id' => 'getStoreId', 'point_of_sale_id' => 'getPointOfSaleId', 'checkout_session_id' => 'getCheckoutSessionId', 'metadata' => 'getMetadata', 'next_action' => 'getNextAction', 'created_at' => 'getCreatedAt', 'updated_at' => 'getUpdatedAt'];
+    protected static $getters = ['id' => 'getId', 'amount' => 'getAmount', 'currency' => 'getCurrency', 'order_id' => 'getOrderId', 'description' => 'getDescription', 'account_id' => 'getAccountId', 'authorization_code' => 'getAuthorizationCode', 'livemode' => 'getLivemode', 'status' => 'getStatus', 'status_code' => 'getStatusCode', 'status_message' => 'getStatusMessage', 'retry_advice' => 'getRetryAdvice', 'retry_after' => 'getRetryAfter', 'customer_id' => 'getCustomerId', 'customer' => 'getCustomer', 'shop' => 'getShop', 'billing_details' => 'getBillingDetails', 'shipping_details' => 'getShippingDetails', 'refunded_amount' => 'getRefundedAmount', 'last_refund_amount' => 'getLastRefundAmount', 'last_refund_reason' => 'getLastRefundReason', 'cancellation_reason' => 'getCancellationReason', 'session_details' => 'getSessionDetails', 'trace_details' => 'getTraceDetails', 'payment_token' => 'getPaymentToken', 'payment_method' => 'getPaymentMethod', 'sequence' => 'getSequence', 'sequence_id' => 'getSequenceId', 'store_id' => 'getStoreId', 'point_of_sale_id' => 'getPointOfSaleId', 'checkout_session_id' => 'getCheckoutSessionId', 'metadata' => 'getMetadata', 'next_action' => 'getNextAction', 'created_at' => 'getCreatedAt', 'updated_at' => 'getUpdatedAt'];
     /**
      * Array of attributes where the key is the local name,
      * and the value is the original name
@@ -220,6 +220,8 @@ class Payment implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('status_code', $data ?? [], null);
         $this->setIfExists('status_message', $data ?? [], null);
+        $this->setIfExists('retry_advice', $data ?? [], null);
+        $this->setIfExists('retry_after', $data ?? [], null);
         $this->setIfExists('customer_id', $data ?? [], null);
         $this->setIfExists('customer', $data ?? [], null);
         $this->setIfExists('shop', $data ?? [], null);
@@ -559,6 +561,54 @@ class Payment implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable status_message cannot be null');
         }
         $this->container['status_message'] = $status_message;
+        return $this;
+    }
+    /**
+     * Gets retry_advice
+     *
+     * @return \Monei\Model\PaymentRetryAdvice|null
+     */
+    public function getRetryAdvice()
+    {
+        return $this->container['retry_advice'];
+    }
+    /**
+     * Sets retry_advice
+     *
+     * @param \Monei\Model\PaymentRetryAdvice|null $retry_advice retry_advice
+     *
+     * @return self
+     */
+    public function setRetryAdvice($retry_advice)
+    {
+        if (is_null($retry_advice)) {
+            throw new \InvalidArgumentException('non-nullable retry_advice cannot be null');
+        }
+        $this->container['retry_advice'] = $retry_advice;
+        return $this;
+    }
+    /**
+     * Gets retry_after
+     *
+     * @return int|null
+     */
+    public function getRetryAfter()
+    {
+        return $this->container['retry_after'];
+    }
+    /**
+     * Sets retry_after
+     *
+     * @param int|null $retry_after The earliest time at which you can charge the same card or account again. Measured in seconds since the Unix epoch. Present only when `retryAdvice` is `RETRY_LATER` and MONEI knows this time.
+     *
+     * @return self
+     */
+    public function setRetryAfter($retry_after)
+    {
+        if (is_null($retry_after)) {
+            throw new \InvalidArgumentException('non-nullable retry_after cannot be null');
+        }
+        $this->container['retry_after'] = $retry_after;
         return $this;
     }
     /**
