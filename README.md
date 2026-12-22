@@ -151,6 +151,10 @@ try {
 ?>
 ```
 
+### Timeouts
+
+A request stops after 35 seconds, or after 10 seconds when the connection does not open. The SDK then throws a `Monei\ApiException` with code `0`. The result of the request is not known: a payment can still succeed. Read the payment again, or wait for the webhook, before you try again.
+
 ## Payment Operations
 
 ### Creating a Payment
