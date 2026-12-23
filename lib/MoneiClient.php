@@ -47,6 +47,19 @@ class MoneiClient
     public const SDK_VERSION = '2.21.0';
     /** @var string */
     public const DEFAULT_USER_AGENT = 'MONEI/PHP/';
+    /**
+     * Seconds for a whole request. The MONEI API answers or fails in 29 s: a shorter wait gives up
+     * on a payment that can still succeed.
+     *
+     * @var int
+     */
+    public const REQUEST_TIMEOUT = 35;
+    /**
+     * Seconds to open the connection. No request is sent before that, so this wait can be short.
+     *
+     * @var int
+     */
+    public const CONNECT_TIMEOUT = 10;
     /** @var Configuration */
     protected $config;
     /** @var PaymentsApi */
@@ -104,7 +117,7 @@ class MoneiClient
             }
             return $request;
         }));
-        $this->httpClient = new Client(['handler' => $stack]);
+        $this->httpClient = new Client(['handler' => $stack, 'timeout' => self::REQUEST_TIMEOUT, 'connect_timeout' => self::CONNECT_TIMEOUT]);
         $this->payments = new PaymentsApi($this->httpClient, $this->config);
         $this->paymentMethods = new PaymentMethodsApi($this->httpClient, $this->config);
         $this->subscriptions = new SubscriptionsApi($this->httpClient, $this->config);

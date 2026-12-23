@@ -151,6 +151,12 @@ try {
 ?>
 ```
 
+### Timeouts
+
+A request through `MoneiClient` stops after 35 seconds, or after 10 seconds when the connection does not open. A synchronous method then throws a `Monei\ApiException` with code `0`.
+
+The result of the request is not known: a payment can still succeed. Read the payment, or wait for the webhook, before you try again. After a create that timed out you have no payment ID: look up the order by its `orderId` first, because a second create makes a second payment.
+
 ## Payment Operations
 
 ### Creating a Payment

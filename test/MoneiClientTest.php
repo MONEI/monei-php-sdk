@@ -401,4 +401,22 @@ class MoneiClientTest extends TestCase
         // Verify the request does not have the MONEI-Account-ID header
         $this->assertFalse($modifiedRequest->hasHeader('MONEI-Account-ID'));
     }
+
+    /**
+     * Guzzle waits forever by default, so a slow API would hold the checkout of a store. The API can
+     * answer until 29 s: a shorter limit would report a payment that succeeded as failed.
+     */
+    public function testRequestsHaveTimeouts(): void
+    {
+        $httpClientProp = (new \ReflectionClass($this->moneiClient))->getProperty('httpClient');
+        $httpClientProp->setAccessible(true);
+        $mock = new MockHandler([new Response(200, ['Content-Type' => 'application/json'], '{"id": "payment_id"}')]);
+        $httpClientProp->getValue($this->moneiClient)->getConfig('handler')->setHandler($mock);
+
+        $this->moneiClient->payments->get('payment_id');
+
+        $options = $mock->getLastOptions();
+        $this->assertSame(35, $options['timeout']);
+        $this->assertSame(10, $options['connect_timeout']);
+    }
 }
