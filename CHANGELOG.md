@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.21.1](https://github.com/MONEI/monei-php-sdk/compare/2.21.0...2.21.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* limit how long a request waits for the MONEI API ([#46](https://github.com/MONEI/monei-php-sdk/issues/46)) ([c773633](https://github.com/MONEI/monei-php-sdk/commit/c7736338a90fb4118dd60a3e1966369bd4719b13))
+* remove the demo store host list from Connect::callbackProblem ([#45](https://github.com/MONEI/monei-php-sdk/issues/45)) ([b451147](https://github.com/MONEI/monei-php-sdk/commit/b4511471def87303f96c39bafe7dfe69e89e177a))
+
 # [2.21.0](https://github.com/MONEI/monei-php-sdk/compare/2.20.0...2.21.0) (2026-12-15)
 
 
