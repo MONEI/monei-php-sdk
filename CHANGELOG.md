@@ -1,5 +1,7 @@
 # Changelog
 
+## [2.21.2](https://github.com/MONEI/monei-php-sdk/compare/2.21.1...2.21.2) (2026-12-28)
+
 ## [2.21.1](https://github.com/MONEI/monei-php-sdk/compare/2.21.0...2.21.1) (2026-12-23)
 
 
