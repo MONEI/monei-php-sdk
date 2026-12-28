@@ -100,7 +100,14 @@ class MoneiClient
      */
     public function __construct(string $apiKey, ?Configuration $config = null)
     {
-        $this->validateApiKey($apiKey);
+        try {
+            new Request('GET', '/', ['Authorization' => $apiKey]);
+        } catch (\InvalidArgumentException $e) {
+            // An exception must never contain the key, also not in the arguments of its stack trace or
+            // in a previous exception.
+            $apiKey = '';
+            throw new \InvalidArgumentException('The API key has characters that are not allowed.');
+        }
         $this->config = $config ?: Configuration::getDefaultConfiguration();
         $this->config->setApiKey('Authorization', $apiKey);
         // Only set default user agent if no custom user agent was provided
@@ -134,18 +141,6 @@ class MoneiClient
         $this->applePayCertificate = new ApplePayCertificateApi($this->httpClient, $this->config);
         $this->bizum = new BizumApi($this->httpClient, $this->config);
         $this->posAuthToken = new POSAuthTokenApi($this->httpClient, $this->config);
-    }
-    /**
-     * An exception must never contain the key, so the one of the HTTP library is not passed on, also
-     * not as the previous exception.
-     */
-    private function validateApiKey(string $apiKey): void
-    {
-        try {
-            new Request('GET', '/', ['Authorization' => $apiKey]);
-        } catch (\InvalidArgumentException $e) {
-            throw new \InvalidArgumentException('The API key has characters that are not allowed.');
-        }
     }
     /**
      * @return Configuration

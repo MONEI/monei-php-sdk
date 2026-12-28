@@ -360,18 +360,23 @@ class MoneiClientTest extends TestCase
     }
 
     /**
-     * An exception can end up in a log, so it must not contain the key.
+     * An exception can end up in a log or an error tracker, so it must not contain the key, also not
+     * in the arguments of the stack trace.
      */
-    public function testInvalidApiKeyIsRefusedWithoutTheKeyInTheMessage(): void
+    public function testInvalidApiKeyIsRefusedWithoutTheKeyInTheException(): void
     {
         $config = new Configuration();
+        $ignoreArgs = ini_set('zend.exception_ignore_args', '0');
 
         try {
             new MoneiClient("pk_test_0123456789abcdef\n", $config);
             $this->fail('The client accepted an API key that is not a valid header value.');
         } catch (\InvalidArgumentException $e) {
-            $this->assertStringNotContainsString('pk_test_0123456789abcdef', (string) $e);
+            $this->assertStringNotContainsString('pk_test_', $e->getMessage() . $e->getTrace()[0]['args'][0]);
+            $this->assertNull($e->getPrevious());
             $this->assertNull($config->getApiKey('Authorization'));
+        } finally {
+            ini_set('zend.exception_ignore_args', $ignoreArgs);
         }
     }
 
