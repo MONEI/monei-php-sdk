@@ -359,6 +359,22 @@ class MoneiClientTest extends TestCase
         $this->assertEquals('https://custom-api.example.com', $config->getHost());
     }
 
+    /**
+     * An exception can end up in a log, so it must not contain the key.
+     */
+    public function testInvalidApiKeyIsRefusedWithoutTheKeyInTheMessage(): void
+    {
+        $config = new Configuration();
+
+        try {
+            new MoneiClient("pk_test_0123456789abcdef\n", $config);
+            $this->fail('The client accepted an API key that is not a valid header value.');
+        } catch (\InvalidArgumentException $e) {
+            $this->assertStringNotContainsString('pk_test_0123456789abcdef', (string) $e);
+            $this->assertNull($config->getApiKey('Authorization'));
+        }
+    }
+
     public function testAccountIdHeaderIsAdded(): void
     {
         // Create a new MoneiClient instance

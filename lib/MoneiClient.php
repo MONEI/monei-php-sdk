@@ -29,6 +29,7 @@ use Monei\Api\WebhooksApi;
 use Monei\Internal\GuzzleHttp\Client;
 use Monei\Internal\GuzzleHttp\HandlerStack;
 use Monei\Internal\GuzzleHttp\Middleware;
+use Monei\Internal\GuzzleHttp\Psr7\Request;
 use Monei\Internal\Psr\Http\Message\RequestInterface;
 use Monei\ApiException;
 use Monei\Configuration;
@@ -95,9 +96,11 @@ class MoneiClient
     /**
      * @param string          $apiKey
      * @param Configuration|null   $config
+     * @throws \InvalidArgumentException When the API key is not a valid header value
      */
     public function __construct(string $apiKey, ?Configuration $config = null)
     {
+        $this->validateApiKey($apiKey);
         $this->config = $config ?: Configuration::getDefaultConfiguration();
         $this->config->setApiKey('Authorization', $apiKey);
         // Only set default user agent if no custom user agent was provided
@@ -131,6 +134,18 @@ class MoneiClient
         $this->applePayCertificate = new ApplePayCertificateApi($this->httpClient, $this->config);
         $this->bizum = new BizumApi($this->httpClient, $this->config);
         $this->posAuthToken = new POSAuthTokenApi($this->httpClient, $this->config);
+    }
+    /**
+     * An exception must never contain the key, so the one of the HTTP library is not passed on, also
+     * not as the previous exception.
+     */
+    private function validateApiKey(string $apiKey): void
+    {
+        try {
+            new Request('GET', '/', ['Authorization' => $apiKey]);
+        } catch (\InvalidArgumentException $e) {
+            throw new \InvalidArgumentException('The API key has characters that are not allowed.');
+        }
     }
     /**
      * @return Configuration
