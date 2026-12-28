@@ -29,6 +29,7 @@ use Monei\Api\WebhooksApi;
 use Monei\Internal\GuzzleHttp\Client;
 use Monei\Internal\GuzzleHttp\HandlerStack;
 use Monei\Internal\GuzzleHttp\Middleware;
+use Monei\Internal\GuzzleHttp\Psr7\Request;
 use Monei\Internal\Psr\Http\Message\RequestInterface;
 use Monei\ApiException;
 use Monei\Configuration;
@@ -95,9 +96,18 @@ class MoneiClient
     /**
      * @param string          $apiKey
      * @param Configuration|null   $config
+     * @throws \InvalidArgumentException When the API key is not a valid header value
      */
     public function __construct(string $apiKey, ?Configuration $config = null)
     {
+        try {
+            new Request('GET', '/', ['Authorization' => $apiKey]);
+        } catch (\InvalidArgumentException $e) {
+            // An exception must never contain the key, also not in the arguments of its stack trace or
+            // in a previous exception.
+            $apiKey = '';
+            throw new \InvalidArgumentException('The API key has characters that are not allowed.');
+        }
         $this->config = $config ?: Configuration::getDefaultConfiguration();
         $this->config->setApiKey('Authorization', $apiKey);
         // Only set default user agent if no custom user agent was provided
