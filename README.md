@@ -488,14 +488,15 @@ try {
         ]),
         'callback_url' => 'https://example.com/checkout/callback', // For asynchronous notifications
         'complete_url' => 'https://example.com/checkout/complete', // Redirect after payment
-        'fail_url' => 'https://example.com/checkout/cancel' // Redirect if customer cancels
+        'cancel_url' => 'https://example.com/checkout/cancel' // Redirect if the customer goes back without paying
     ]);
     
     $result = $monei->payments->create($request);
     
     // Redirect the customer to the payment page
-    if (isset($result->getNextAction()) && isset($result->getNextAction()->getRedirectUrl())) {
-        header('Location: ' . $result->getNextAction()->getRedirectUrl());
+    $nextAction = $result->getNextAction();
+    if ($nextAction && $nextAction->getRedirectUrl()) {
+        header('Location: ' . $nextAction->getRedirectUrl());
         exit;
     }
 } catch (Exception $e) {
@@ -514,8 +515,9 @@ The customer enters their payment information and completes any required verific
 
 4. **Customer is redirected back to your website**
 
-- If the customer completes the payment, they are redirected to the `complete_url` with a `payment_id` query parameter
-- If the customer cancels, they are redirected to the `fail_url`
+- If the customer completes the payment, they are redirected to the `complete_url` with the payment `id`, `status` and [other query parameters](https://docs.monei.com/integrations/use-prebuilt-payment-page/)
+- A failed payment also goes to the `complete_url` when you set no `fail_url`
+- If the customer goes back to the shop without paying, they are redirected to the `cancel_url`
 
 5. **Receive asynchronous notification**
 
