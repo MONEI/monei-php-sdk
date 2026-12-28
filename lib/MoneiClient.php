@@ -45,7 +45,7 @@ use Monei\Configuration;
 class MoneiClient
 {
     /** @var string */
-    public const SDK_VERSION = '2.21.2';
+    public const SDK_VERSION = '2.21.3';
     /** @var string */
     public const DEFAULT_USER_AGENT = 'MONEI/PHP/';
     /**

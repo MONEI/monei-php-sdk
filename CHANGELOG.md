@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.21.3](https://github.com/MONEI/monei-php-sdk/compare/2.21.2...2.21.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* check the API key format ([#49](https://github.com/MONEI/monei-php-sdk/issues/49)) ([e9b729a](https://github.com/MONEI/monei-php-sdk/commit/e9b729afd554d7788461a0c41e4221308536d5e6))
+
 ## [2.21.2](https://github.com/MONEI/monei-php-sdk/compare/2.21.1...2.21.2) (2026-12-28)
 
 ## [2.21.1](https://github.com/MONEI/monei-php-sdk/compare/2.21.0...2.21.1) (2026-12-23)
