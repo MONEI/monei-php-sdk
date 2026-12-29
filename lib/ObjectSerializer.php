@@ -62,6 +62,19 @@ class ObjectSerializer
      */
     public static function sanitizeForSerialization($data, $type = null, $format = null)
     {
+        // Each request body model has a name that ends in "Request".
+        $isRequest = $data instanceof ModelInterface && substr(get_class($data), -7) === 'Request';
+        return self::sanitizeValue($data, $format, $isRequest);
+    }
+    /**
+     * @param mixed       $data
+     * @param string|null $format
+     * @param bool        $isRequest a request refuses an enum value that the SDK does not know, an answer keeps it
+     *
+     * @return scalar|object|array|null
+     */
+    private static function sanitizeValue($data, $format, $isRequest)
+    {
         if (is_scalar($data) || null === $data) {
             return $data;
         }
@@ -70,7 +83,7 @@ class ObjectSerializer
         }
         if (is_array($data)) {
             foreach ($data as $property => $value) {
-                $data[$property] = self::sanitizeForSerialization($value);
+                $data[$property] = self::sanitizeValue($value, null, $isRequest);
             }
             return $data;
         }
@@ -81,7 +94,7 @@ class ObjectSerializer
                 foreach ($data::openAPITypes() as $property => $openAPIType) {
                     $getter = $data::getters()[$property];
                     $value = $data->{$getter}();
-                    if ($value !== null && !in_array($openAPIType, ['\DateTime', '\SplFileObject', 'array', 'bool', 'boolean', 'byte', 'float', 'int', 'integer', 'mixed', 'number', 'object', 'string', 'void'], \true)) {
+                    if ($isRequest && $value !== null && !in_array($openAPIType, ['\DateTime', '\SplFileObject', 'array', 'bool', 'boolean', 'byte', 'float', 'int', 'integer', 'mixed', 'number', 'object', 'string', 'void'], \true)) {
                         $callable = [$openAPIType, 'getAllowableEnumValues'];
                         if (is_callable($callable)) {
                             /** array $callable */
@@ -93,12 +106,12 @@ class ObjectSerializer
                         }
                     }
                     if ($data::isNullable($property) && $data->isNullableSetToNull($property) || $value !== null) {
-                        $values[$data::attributeMap()[$property]] = self::sanitizeForSerialization($value, $openAPIType, $formats[$property]);
+                        $values[$data::attributeMap()[$property]] = self::sanitizeValue($value, $formats[$property], $isRequest);
                     }
                 }
             } else {
                 foreach ($data as $property => $value) {
-                    $values[$property] = self::sanitizeForSerialization($value);
+                    $values[$property] = self::sanitizeValue($value, null, $isRequest);
                 }
             }
             return (object) $values;
@@ -430,10 +443,6 @@ class ObjectSerializer
             return $data;
         }
         if (method_exists($class, 'getAllowableEnumValues')) {
-            if (!in_array($data, $class::getAllowableEnumValues(), \true)) {
-                $imploded = implode("', '", $class::getAllowableEnumValues());
-                throw new \InvalidArgumentException("Invalid value for enum '{$class}', must be one of: '{$imploded}'");
-            }
             return $data;
         } else {
             $data = is_string($data) ? json_decode($data) : $data;
@@ -463,7 +472,8 @@ class ObjectSerializer
                 }
                 if (isset($data->{$instance::attributeMap()[$property]})) {
                     $propertyValue = $data->{$instance::attributeMap()[$property]};
-                    $instance->{$propertySetter}(self::deserialize($propertyValue, $type, null));
+                    // Not the setter: it throws on a value that the SDK does not know, such as a new payment method.
+                    $instance[$property] = self::deserialize($propertyValue, $type, null);
                 }
             }
             return $instance;

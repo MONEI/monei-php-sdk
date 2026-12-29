@@ -72,6 +72,7 @@ This is an OpenAPI-driven PHP SDK for the MONEI payment platform. The codebase f
    - Webhook signature verification
    - Account ID support for partners
    - Custom User-Agent handling
+   - `lib/ObjectSerializer.php`: an answer keeps an enum value that the SDK does not know, a request refuses it. The generator does not overwrite this file
 
 ### Important Patterns
 

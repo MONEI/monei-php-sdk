@@ -4,8 +4,11 @@ namespace Tests;
 
 use PHPUnit\Framework\TestCase;
 use Monei\ObjectSerializer;
+use Monei\Model\CreatePaymentRequest;
+use Monei\Model\CreatePriceRequest;
 use Monei\Model\Payment;
 use Monei\Model\PaymentStatus;
+use Monei\Model\PriceRecurring;
 use DateTime;
 
 class ObjectSerializerTest extends TestCase
@@ -209,5 +212,53 @@ class ObjectSerializerTest extends TestCase
     {
         $result = ObjectSerializer::deserialize('SUCCEEDED', PaymentStatus::class);
         $this->assertEquals(PaymentStatus::SUCCEEDED, $result);
+    }
+
+    /**
+     * MONEI can add a payment method, a card brand or a status at any time. An
+     * exception here makes a shop lose a payment that the buyer has paid.
+     */
+    public function testAPaymentKeepsValuesThatTheSdkDoesNotKnow()
+    {
+        $json = '{"id":"pay_1","amount":110,"currency":"EUR","livemode":true,"status":"NEW_STATUS",'
+            . '"paymentMethod":{"method":"newMethod","card":{"brand":"newBrand","tokenizationMethod":"newWallet"}}}';
+
+        $payment = ObjectSerializer::deserialize(json_decode($json), '\Monei\Model\Payment');
+
+        $this->assertSame('NEW_STATUS', $payment->getStatus());
+        $this->assertSame(110, $payment->getAmount());
+        $this->assertSame('newMethod', $payment->getPaymentMethod()->getMethod());
+        $this->assertSame('newBrand', $payment->getPaymentMethod()->getCard()->getBrand());
+        $this->assertSame('newWallet', $payment->getPaymentMethod()->getCard()->getTokenizationMethod());
+        $this->assertJsonStringEqualsJsonString($json, json_encode($payment));
+    }
+
+    public function testAMethodListKeepsAMethodThatTheSdkDoesNotKnow()
+    {
+        $methods = ObjectSerializer::deserialize(
+            json_decode('{"livemode":true,"paymentMethods":["card","newMethod"],"metadata":{}}'),
+            '\Monei\Model\PaymentMethods'
+        );
+
+        $this->assertSame(['card', 'newMethod'], $methods->getPaymentMethods());
+    }
+
+    public function testARequestStillRefusesAnUnknownEnumValue()
+    {
+        $request = new CreatePaymentRequest(['amount' => 110, 'transaction_type' => 'NEW_TYPE']);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('PaymentTransactionType');
+        ObjectSerializer::sanitizeForSerialization($request);
+    }
+
+    /** The interval is in a nested model whose own name is not a request name. */
+    public function testARequestStillRefusesAnUnknownEnumValueInANestedModel()
+    {
+        $request = new CreatePriceRequest(['recurring' => new PriceRecurring(['interval' => 'newInterval'])]);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('PriceInterval');
+        ObjectSerializer::sanitizeForSerialization($request);
     }
 }

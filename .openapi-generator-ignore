@@ -20,6 +20,7 @@ composer.json
 .gitignore
 README.md
 lib/MoneiClient.php
+lib/ObjectSerializer.php
 lib/Connect.php
 lib/ConnectException.php
 phpunit.xml.dist
