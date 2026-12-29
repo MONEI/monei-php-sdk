@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.21.5](https://github.com/MONEI/monei-php-sdk/compare/2.21.4...2.21.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* read a subscription that has allowed payment methods ([#51](https://github.com/MONEI/monei-php-sdk/issues/51)) ([2a89328](https://github.com/MONEI/monei-php-sdk/commit/2a893280b4ca40bcee750cc21feb0628dd5262d0))
+
 ## [2.21.4](https://github.com/MONEI/monei-php-sdk/compare/2.21.3...2.21.4) (2026-12-29)
 
 
