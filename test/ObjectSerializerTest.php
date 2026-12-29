@@ -261,4 +261,11 @@ class ObjectSerializerTest extends TestCase
         $this->expectExceptionMessage('PriceInterval');
         ObjectSerializer::sanitizeForSerialization($request);
     }
+
+    public function testAnArrayRequestBodyStillRefusesAnUnknownEnumValueInANestedModel()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('PriceInterval');
+        ObjectSerializer::sanitizeForSerialization(['recurring' => new PriceRecurring(['interval' => 'newInterval'])]);
+    }
 }

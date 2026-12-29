@@ -62,8 +62,8 @@ class ObjectSerializer
      */
     public static function sanitizeForSerialization($data, $type = null, $format = null)
     {
-        // Each request body model has a name that ends in "Request".
-        $isRequest = $data instanceof ModelInterface && substr(get_class($data), -7) === 'Request';
+        // A request body is a plain array or a model with a name that ends in "Request".
+        $isRequest = is_array($data) || ($data instanceof ModelInterface && substr(get_class($data), -7) === 'Request');
         return self::sanitizeValue($data, $format, $isRequest);
     }
     /**
