@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.21.4](https://github.com/MONEI/monei-php-sdk/compare/2.21.3...2.21.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* read an API answer that has a value the SDK does not know ([#50](https://github.com/MONEI/monei-php-sdk/issues/50)) ([fae0bfc](https://github.com/MONEI/monei-php-sdk/commit/fae0bfc68665eb549911a4c46d114202aa7a05ce))
+
 ## [2.21.3](https://github.com/MONEI/monei-php-sdk/compare/2.21.2...2.21.3) (2026-12-28)
 
 
