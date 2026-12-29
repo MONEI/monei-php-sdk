@@ -72,6 +72,7 @@ This is an OpenAPI-driven PHP SDK for the MONEI payment platform. The codebase f
    - Webhook signature verification
    - Account ID support for partners
    - Custom User-Agent handling
+   - `lib/ObjectSerializer.php`: an answer keeps an enum value that the SDK does not know, a request refuses it. The generator does not overwrite this file
 
 ### Important Patterns
 
@@ -104,6 +105,6 @@ This is an OpenAPI-driven PHP SDK for the MONEI payment platform. The codebase f
 1. OpenAPI spec defines the API contract
 2. `pnpm run build` generates base SDK code
 3. Post-build scripts apply formatting and run tests
-4. Custom code preserved in MoneiClient.php
+4. Custom code preserved in the files that `.openapi-generator-ignore` lists
 
-When regenerating the SDK, custom modifications to auto-generated files will be lost. Always implement custom logic in MoneiClient.php or separate files.
+When regenerating the SDK, custom modifications to auto-generated files will be lost. Put custom logic in a separate file or in a file that `.openapi-generator-ignore` lists.
