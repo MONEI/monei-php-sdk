@@ -53,7 +53,7 @@ class ActivateSubscriptionRequest implements \Monei\Model\ModelInterface, ArrayA
      *
      * @var string[]
      */
-    protected static $openAPITypes = ['payment_token' => 'string', 'session_id' => 'string', 'add_amount' => 'int', 'allowed_payment_methods' => '\Monei\Model\SubscriptionPaymentMethods', 'sequence_id' => 'string', 'complete_url' => 'string', 'fail_url' => 'string', 'cancel_url' => 'string', 'metadata' => 'object'];
+    protected static $openAPITypes = ['payment_token' => 'string', 'session_id' => 'string', 'add_amount' => 'int', 'allowed_payment_methods' => 'array', 'sequence_id' => 'string', 'complete_url' => 'string', 'fail_url' => 'string', 'cancel_url' => 'string', 'metadata' => 'object'];
     /**
      * Array of property to format mappings. Used for (de)serialization
      *
@@ -330,7 +330,7 @@ class ActivateSubscriptionRequest implements \Monei\Model\ModelInterface, ArrayA
     /**
      * Gets allowed_payment_methods
      *
-     * @return \Monei\Model\SubscriptionPaymentMethods|null
+     * @return array|null
      */
     public function getAllowedPaymentMethods()
     {
@@ -339,7 +339,7 @@ class ActivateSubscriptionRequest implements \Monei\Model\ModelInterface, ArrayA
     /**
      * Sets allowed_payment_methods
      *
-     * @param \Monei\Model\SubscriptionPaymentMethods|null $allowed_payment_methods allowed_payment_methods
+     * @param array|null $allowed_payment_methods allowed_payment_methods
      *
      * @return self
      */

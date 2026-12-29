@@ -10,6 +10,7 @@
         "output": "./",
         "removeOperationIdPrefix": true,
         "inlineSchemaNameMappings": "inline_object_3=TokenizeUcpResponse",
+        "typeMappings": "PaymentPaymentMethods=array,SubscriptionPaymentMethods=array",
         "additionalProperties": {
           "invokerPackage": "Monei"
         }
@@ -20,6 +21,7 @@
         "output": "./",
         "removeOperationIdPrefix": true,
         "inlineSchemaNameMappings": "inline_object_3=TokenizeUcpResponse",
+        "typeMappings": "PaymentPaymentMethods=array,SubscriptionPaymentMethods=array",
         "additionalProperties": {
           "invokerPackage": "Monei"
         }

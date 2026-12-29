@@ -268,4 +268,15 @@ class ObjectSerializerTest extends TestCase
         $this->expectExceptionMessage('PriceInterval');
         ObjectSerializer::sanitizeForSerialization(['recurring' => new PriceRecurring(['interval' => 'newInterval'])]);
     }
+
+    /** Bug: the model named a class that does not exist, so this answer gave a fatal error. */
+    public function testASubscriptionWithAllowedPaymentMethodsIsRead()
+    {
+        $subscription = ObjectSerializer::deserialize(
+            json_decode('{"id":"sub_1","allowedPaymentMethods":["card","bizum"]}'),
+            '\Monei\Model\Subscription'
+        );
+
+        $this->assertSame(['card', 'bizum'], $subscription->getAllowedPaymentMethods());
+    }
 }

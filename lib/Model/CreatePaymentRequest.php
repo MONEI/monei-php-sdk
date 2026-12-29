@@ -53,7 +53,7 @@ class CreatePaymentRequest implements \Monei\Model\ModelInterface, ArrayAccess, 
      *
      * @var string[]
      */
-    protected static $openAPITypes = ['amount' => 'int', 'currency' => 'string', 'order_id' => 'string', 'callback_url' => 'string', 'complete_url' => 'string', 'fail_url' => 'string', 'cancel_url' => 'string', 'payment_token' => 'string', 'session_id' => 'string', 'generate_payment_token' => 'bool', 'payment_method' => '\Monei\Model\PaymentPaymentMethodInput', 'allowed_payment_methods' => '\Monei\Model\PaymentPaymentMethods', 'transaction_type' => '\Monei\Model\PaymentTransactionType', 'sequence' => '\Monei\Model\PaymentSequence', 'store_id' => 'string', 'point_of_sale_id' => 'string', 'subscription_id' => 'string', 'auto_recover' => 'bool', 'description' => 'string', 'use_default_payment_method' => 'bool', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'session_details' => '\Monei\Model\PaymentSessionDetails', 'expire_at' => 'float', 'metadata' => 'object'];
+    protected static $openAPITypes = ['amount' => 'int', 'currency' => 'string', 'order_id' => 'string', 'callback_url' => 'string', 'complete_url' => 'string', 'fail_url' => 'string', 'cancel_url' => 'string', 'payment_token' => 'string', 'session_id' => 'string', 'generate_payment_token' => 'bool', 'payment_method' => '\Monei\Model\PaymentPaymentMethodInput', 'allowed_payment_methods' => 'array', 'transaction_type' => '\Monei\Model\PaymentTransactionType', 'sequence' => '\Monei\Model\PaymentSequence', 'store_id' => 'string', 'point_of_sale_id' => 'string', 'subscription_id' => 'string', 'auto_recover' => 'bool', 'description' => 'string', 'use_default_payment_method' => 'bool', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'session_details' => '\Monei\Model\PaymentSessionDetails', 'expire_at' => 'float', 'metadata' => 'object'];
     /**
      * Array of property to format mappings. Used for (de)serialization
      *
@@ -549,7 +549,7 @@ class CreatePaymentRequest implements \Monei\Model\ModelInterface, ArrayAccess, 
     /**
      * Gets allowed_payment_methods
      *
-     * @return \Monei\Model\PaymentPaymentMethods|null
+     * @return array|null
      */
     public function getAllowedPaymentMethods()
     {
@@ -558,7 +558,7 @@ class CreatePaymentRequest implements \Monei\Model\ModelInterface, ArrayAccess, 
     /**
      * Sets allowed_payment_methods
      *
-     * @param \Monei\Model\PaymentPaymentMethods|null $allowed_payment_methods allowed_payment_methods
+     * @param array|null $allowed_payment_methods allowed_payment_methods
      *
      * @return self
      */
