@@ -54,7 +54,7 @@ class CreateSubscriptionRequest implements \Monei\Model\ModelInterface, ArrayAcc
      *
      * @var string[]
      */
-    protected static $openAPITypes = ['price_id' => 'string', 'amount' => 'int', 'currency' => 'string', 'interval' => '\Monei\Model\SubscriptionInterval', 'interval_count' => 'int', 'allowed_payment_methods' => '\Monei\Model\SubscriptionPaymentMethods', 'description' => 'string', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'trial_period_end' => 'float', 'trial_period_days' => 'int', 'trial_amount' => 'int', 'trial_interval_count' => 'int', 'retry_schedule' => '\Monei\Model\SubscriptionRetryScheduleInner[]', 'callback_url' => 'string', 'payment_callback_url' => 'string', 'metadata' => 'object'];
+    protected static $openAPITypes = ['price_id' => 'string', 'amount' => 'int', 'currency' => 'string', 'interval' => '\Monei\Model\SubscriptionInterval', 'interval_count' => 'int', 'allowed_payment_methods' => 'array', 'description' => 'string', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'trial_period_end' => 'float', 'trial_period_days' => 'int', 'trial_amount' => 'int', 'trial_interval_count' => 'int', 'retry_schedule' => '\Monei\Model\SubscriptionRetryScheduleInner[]', 'callback_url' => 'string', 'payment_callback_url' => 'string', 'metadata' => 'object'];
     /**
      * Array of property to format mappings. Used for (de)serialization
      *
@@ -398,7 +398,7 @@ class CreateSubscriptionRequest implements \Monei\Model\ModelInterface, ArrayAcc
     /**
      * Gets allowed_payment_methods
      *
-     * @return \Monei\Model\SubscriptionPaymentMethods|null
+     * @return array|null
      */
     public function getAllowedPaymentMethods()
     {
@@ -407,7 +407,7 @@ class CreateSubscriptionRequest implements \Monei\Model\ModelInterface, ArrayAcc
     /**
      * Sets allowed_payment_methods
      *
-     * @param \Monei\Model\SubscriptionPaymentMethods|null $allowed_payment_methods allowed_payment_methods
+     * @param array|null $allowed_payment_methods allowed_payment_methods
      *
      * @return self
      */

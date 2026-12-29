@@ -53,7 +53,7 @@ class Subscription implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSer
      *
      * @var string[]
      */
-    protected static $openAPITypes = ['id' => 'string', 'amount' => 'int', 'currency' => 'string', 'allowed_payment_methods' => '\Monei\Model\SubscriptionPaymentMethods', 'description' => 'string', 'account_id' => 'string', 'livemode' => 'bool', 'status' => '\Monei\Model\SubscriptionStatus', 'price_id' => 'string', 'product_id' => 'string', 'checkout_session_id' => 'string', 'tax' => '\Monei\Model\TaxDetails', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'interval' => '\Monei\Model\SubscriptionInterval', 'interval_count' => 'int', 'pause_interval_count' => 'int', 'skip_interval_count' => 'int', 'last_order_id' => 'string', 'last_payment' => '\Monei\Model\SubscriptionLastPayment', 'payment_method' => '\Monei\Model\SubscriptionPaymentMethod', 'current_period_start' => 'float', 'current_period_end' => 'float', 'trial_period_end' => 'float', 'trial_amount' => 'int', 'trial_interval_count' => 'int', 'next_payment_at' => 'int', 'retry_count' => 'int', 'retry_schedule' => '\Monei\Model\SubscriptionRetryScheduleInner[]', 'cancel_at_period_end' => 'bool', 'pause_at_period_end' => 'bool', 'last_proration_at' => 'int', 'last_proration' => '\Monei\Model\SubscriptionLastProration', 'trace_details' => '\Monei\Model\PaymentTraceDetails', 'sequence_id' => 'string', 'callback_url' => 'string', 'payment_callback_url' => 'string', 'metadata' => 'object', 'created_at' => 'int', 'updated_at' => 'int'];
+    protected static $openAPITypes = ['id' => 'string', 'amount' => 'int', 'currency' => 'string', 'allowed_payment_methods' => 'array', 'description' => 'string', 'account_id' => 'string', 'livemode' => 'bool', 'status' => '\Monei\Model\SubscriptionStatus', 'price_id' => 'string', 'product_id' => 'string', 'checkout_session_id' => 'string', 'tax' => '\Monei\Model\TaxDetails', 'customer_id' => 'string', 'customer' => '\Monei\Model\PaymentCustomer', 'billing_details' => '\Monei\Model\PaymentBillingDetails', 'shipping_details' => '\Monei\Model\PaymentShippingDetails', 'interval' => '\Monei\Model\SubscriptionInterval', 'interval_count' => 'int', 'pause_interval_count' => 'int', 'skip_interval_count' => 'int', 'last_order_id' => 'string', 'last_payment' => '\Monei\Model\SubscriptionLastPayment', 'payment_method' => '\Monei\Model\SubscriptionPaymentMethod', 'current_period_start' => 'float', 'current_period_end' => 'float', 'trial_period_end' => 'float', 'trial_amount' => 'int', 'trial_interval_count' => 'int', 'next_payment_at' => 'int', 'retry_count' => 'int', 'retry_schedule' => '\Monei\Model\SubscriptionRetryScheduleInner[]', 'cancel_at_period_end' => 'bool', 'pause_at_period_end' => 'bool', 'last_proration_at' => 'int', 'last_proration' => '\Monei\Model\SubscriptionLastProration', 'trace_details' => '\Monei\Model\PaymentTraceDetails', 'sequence_id' => 'string', 'callback_url' => 'string', 'payment_callback_url' => 'string', 'metadata' => 'object', 'created_at' => 'int', 'updated_at' => 'int'];
     /**
      * Array of property to format mappings. Used for (de)serialization
      *
@@ -393,7 +393,7 @@ class Subscription implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets allowed_payment_methods
      *
-     * @return \Monei\Model\SubscriptionPaymentMethods|null
+     * @return array|null
      */
     public function getAllowedPaymentMethods()
     {
@@ -402,7 +402,7 @@ class Subscription implements \Monei\Model\ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets allowed_payment_methods
      *
-     * @param \Monei\Model\SubscriptionPaymentMethods|null $allowed_payment_methods allowed_payment_methods
+     * @param array|null $allowed_payment_methods allowed_payment_methods
      *
      * @return self
      */
